@@ -1,0 +1,8 @@
+django==4.2
+gunicorn
+requests
+gevent
+django_db_geventpool
+djangorestframework==3.15.2
+psycogreen
+psycopg2-binary

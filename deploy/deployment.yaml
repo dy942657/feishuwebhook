@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feishu-webhook
+  namespace: base
+spec:
+  selector:
+    matchLabels:
+      app: feishu-webhook
+  template:
+    metadata:
+      labels:
+        app: feishu-webhook
+    spec:
+      containers:
+      - env:
+        - name: DEBUG
+          value: "false"
+        - name: LARK_URL
+          value: https://open.feishu.cn/open-apis/bot/v2/hook/****
+        image: registry.image.com/webhook:latest
+        imagePullPolicy: Always
+        name: webhook
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: feishu-webhook
+  name: feishu-webhook
+  namespace: base
+spec:
+  ports:
+  - name: http
+    port: 8888
+    protocol: TCP
+    targetPort: 8888
+  selector:
+    app: feishu-webhook
